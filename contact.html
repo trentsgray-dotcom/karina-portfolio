@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Karina</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23000'/><text x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='22' font-weight='bold' fill='%23fff'>K</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Viaoda+Libre&family=Pinyon+Script&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Navigation ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 2.5rem;
+      padding: 1.75rem 3.5rem;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      transition: opacity 0.25s ease;
+    }
+
+    nav a:hover { opacity: 1; }
+    nav a.active { opacity: 1; }
+
+    /* ── Page Header ── */
+    .page-header {
+      padding: 10rem 2rem 2rem;
+      text-align: center;
+    }
+
+    .page-title {
+      font-family: 'Viaoda Libre', serif;
+      font-weight: 400;
+      font-size: clamp(4rem, 13vw, 9rem);
+      line-height: 1;
+      letter-spacing: 0.03em;
+    }
+
+    .page-subtitle {
+      font-family: 'Pinyon Script', cursive;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.6rem, 4vw, 2.8rem);
+      opacity: 0.72;
+      margin-top: 0.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Contact Section ── */
+    .contact-section {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 6rem 2rem 9rem;
+    }
+
+    .contact-intro {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .contact-intro p {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: rgba(255, 255, 255, 0.75);
+      letter-spacing: 0.02em;
+    }
+
+    /* Form */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.5;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 300;
+      padding: 0.6rem 0;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.25s ease;
+      -webkit-appearance: none;
+      border-radius: 0;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255, 255, 255, 0.2);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-bottom-color: rgba(255, 255, 255, 0.7);
+    }
+
+    .form-group textarea {
+      resize: none;
+      height: 120px;
+      line-height: 1.7;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .submit-btn {
+      align-self: flex-start;
+      margin-top: 1rem;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 0.9rem 2.5rem;
+      cursor: pointer;
+      opacity: 0.8;
+      transition: opacity 0.25s ease, border-color 0.25s ease;
+    }
+
+    .submit-btn:hover {
+      opacity: 1;
+      border-color: rgba(255, 255, 255, 0.75);
+    }
+
+    /* ── Scroll animations ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ── Mobile navigation ── */
+    .nav-toggle {
+      display: none;
+      position: fixed;
+      top: 1.5rem;
+      right: 2rem;
+      z-index: 650;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0.25rem;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .nav-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 600;
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateY(-100%);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-overlay.open {
+      transform: translateY(0);
+    }
+
+    .overlay-links {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .overlay-links a {
+      font-family: 'Viaoda Libre', serif;
+      font-size: clamp(2.4rem, 10vw, 3.8rem);
+      font-weight: 400;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .nav-overlay.open .overlay-links a {
+      opacity: 0.75;
+      transform: translateY(0);
+    }
+
+    .nav-overlay.open .overlay-links a.active,
+    .nav-overlay.open .overlay-links a:hover {
+      opacity: 1;
+    }
+
+    .nav-overlay.open .overlay-links a:nth-child(1) { transition-delay: 0.18s; }
+    .nav-overlay.open .overlay-links a:nth-child(2) { transition-delay: 0.25s; }
+    .nav-overlay.open .overlay-links a:nth-child(3) { transition-delay: 0.32s; }
+    .nav-overlay.open .overlay-links a:nth-child(4) { transition-delay: 0.39s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nav-overlay,
+      .overlay-links a { transition: none; }
+    }
+
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .nav-toggle { display: flex; align-items: center; justify-content: center; }
+    }
+
+    /* ── Scroll-to-top ── */
+    .scroll-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.25s ease;
+      z-index: 500;
+    }
+
+    .scroll-top.visible {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .scroll-top:hover {
+      transform: translateY(-3px);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 680px) {
+      nav {
+        justify-content: center;
+        gap: 1.75rem;
+        padding: 1.25rem 1.5rem;
+      }
+
+      nav a {
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+      }
+
+      .page-header {
+        padding: 8rem 1.5rem 1.5rem;
+      }
+
+      .contact-section {
+        padding: 5rem 1.5rem 7rem;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .submit-btn {
+        align-self: stretch;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 400px) {
+      nav { gap: 1.25rem; }
+      nav a { font-size: 0.68rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+
+  <div class="nav-overlay" id="nav-overlay">
+    <div class="overlay-links">
+      <a href="index.html">Home</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Contact</a>
+    </div>
+  </div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" class="active">Contact</a>
+  </nav>
+
+  <header class="page-header">
+    <h1 class="page-title fade-up">Contact</h1>
+    <p class="page-subtitle fade-up" style="transition-delay: 0.15s;">Let&rsquo;s Tell Your Story</p>
+  </header>
+
+  <section class="contact-section">
+    <div class="contact-intro fade-up">
+      <p>
+        Every great wedding starts with a conversation. Tell me about your day —
+        where, when, and what matters most — and I&rsquo;ll be in touch within 48 hours.
+      </p>
+    </div>
+
+    <form class="contact-form fade-up" style="transition-delay: 0.15s;" action="#" method="post">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="Jane &amp; John" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="hello@example.com" autocomplete="email">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="date">Wedding Date</label>
+        <input type="text" id="date" name="date" placeholder="Month, Year">
+      </div>
+
+      <div class="form-group">
+        <label for="message">Tell Me About Your Day</label>
+        <textarea id="message" name="message" placeholder="Venue, vision, what you care about most…"></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Send Message</button>
+    </form>
+  </section>
+
+  <button class="scroll-top" id="scroll-top" aria-label="Back to top">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <path d="M7 12V2M2 7l5-5 5 5" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <script>
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+    const scrollBtn = document.getElementById('scroll-top');
+    window.addEventListener('scroll', () => {
+      scrollBtn.classList.toggle('visible', window.scrollY > 400);
+    }, { passive: true });
+    scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    const navToggle  = document.getElementById('nav-toggle');
+    const navOverlay = document.getElementById('nav-overlay');
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = navOverlay.classList.toggle('open');
+      navToggle.textContent = isOpen ? '✕' : '☰';
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+      navToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && navOverlay.classList.contains('open')) navToggle.click();
+    });
+  </script>
+</body>
+</html>
